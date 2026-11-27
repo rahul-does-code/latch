@@ -6,9 +6,9 @@
 
 A terminal for your Mac, on your phone, over Tailscale.
 
-**Tiny: under 10 MB installed.** The app itself is about 7 MB, and idles at around 30 MB of memory.[^size]
+**Tiny: under 10 MB on disk.** About 7 MB for the app and 2 MB for the cloned repo, and it idles at around 31 MB of memory.[^size]
 
-[^size]: Measured on an Apple silicon Mac with Node.js 26, with no phone connected and no shell open. Not counted: Node.js, Git, Tailscale, npm's download cache, and the shells you run. Building it temporarily takes a few hundred MB, which the installer deletes from the cloned folder.
+[^size]: Measured from a fresh install on an Apple silicon Mac with Node.js 26. Memory is the macOS physical footprint with no phone connected and no shell open; `ps` reports a higher resident size, around 55 to 70 MB. Not counted: Node.js, Git, Tailscale, npm's download cache, and the shells you run. Building it temporarily takes a few hundred MB, which the installer deletes from the cloned folder.
 
 ```sh
 latch connect
@@ -82,7 +82,7 @@ cd latch
 
 The installer builds Latch, installs the `latch` command for your user, and finishes by running `latch doctor`, which checks your setup and tells you how to fix anything that is wrong. Do not use `sudo`.
 
-The installed app takes under 10 MB. The installer downloads a few hundred MB to build it, then deletes those downloads from the cloned folder (npm may keep its own download cache). Node.js, Git and Tailscale are extra.
+After installing, the app and the cloned folder together take under 10 MB. The installer downloads a few hundred MB to build it, then deletes those downloads from the cloned folder (npm may keep its own download cache). Node.js, Git and Tailscale are extra.
 
 **If it says npm cannot install without administrator rights**, install into your home folder:
 
