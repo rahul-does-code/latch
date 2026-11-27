@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" role="img" aria-labelledby="title desc">
+  <title id="title">Latch architecture</title>
+  <desc id="desc">A phone browser connects through Tailscale Serve to a loopback daemon on the Mac. The daemon starts a shell or attaches to tmux. A QR and code are shown on the Mac terminal for pairing, and the CLI communicates with the daemon over a local control socket.</desc>
+  <rect x="1" y="1" width="958" height="348" rx="24" fill="#100e0c" stroke="#3a342c"/>
+  <g fill="#1c1915" stroke="#3a342c" stroke-width="1.5">
+    <rect x="24" y="100" width="185" height="100" rx="16"/>
+    <rect x="261" y="100" width="185" height="100" rx="16"/>
+    <rect x="498" y="100" width="185" height="100" rx="16"/>
+    <rect x="735" y="100" width="201" height="100" rx="16"/>
+    <rect x="498" y="255" width="185" height="61" rx="16"/>
+  </g>
+  <g font-family="system-ui, -apple-system, sans-serif" fill="#f3ecdf">
+    <g font-size="17" font-weight="600">
+      <text x="44" y="133">Phone browser</text>
+      <text x="281" y="133">Tailscale Serve</text>
+      <text x="518" y="133">Latch daemon</text>
+      <text x="755" y="133">Shell / tmux</text>
+      <text x="518" y="282">Mac CLI</text>
+    </g>
+    <g font-size="14" fill="#b8aea0">
+      <text x="44" y="158">PWA manifest</text>
+      <text x="44" y="180">paired device</text>
+      <text x="281" y="158">tailnet HTTPS</text>
+      <text x="281" y="180">Funnel off</text>
+      <text x="518" y="158">127.0.0.1:8787</text>
+      <text x="518" y="180">macOS user</text>
+      <text x="755" y="158">PTY login shell</text>
+      <text x="755" y="180">or tmux attach</text>
+      <text x="518" y="302">control socket</text>
+    </g>
+    <text x="24" y="35" font-size="14" font-weight="600" fill="#e5bd72">PHONE</text>
+    <text x="498" y="35" font-size="14" font-weight="600" fill="#e5bd72">MAC</text>
+    <text x="29" y="247" font-size="14">Pairing: QR link + code</text>
+    <text x="29" y="268" font-size="14">shown in Mac terminal</text>
+  </g>
+  <g fill="none" stroke="#e5bd72" stroke-width="1.5">
+    <path d="M209 150h52m-8-5 8 5-8 5"/>
+    <path d="M446 150h52m-8-5 8 5-8 5"/>
+    <path d="M683 150h52m-8-5 8 5-8 5"/>
+    <path d="M590 255v-55m-5 8 5-8 5 8"/>
+    <path d="M498 286H229V200" stroke="#b8aea0" stroke-dasharray="5 5"/>
+    <path d="M224 208l5-8 5 8" stroke="#b8aea0"/>
+  </g>
+</svg>

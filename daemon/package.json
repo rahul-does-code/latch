@@ -1,0 +1,54 @@
+{
+  "name": "latch-terminal",
+  "version": "0.2.0",
+  "description": "A terminal for your Mac, on your phone, over Tailscale.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "latch": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "darwin"
+  ],
+  "scripts": {
+    "start": "tsx src/cli.ts start",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test --test-force-exit --test-timeout=60000 'test/**/*.test.ts'"
+  },
+  "dependencies": {
+    "node-pty": "^1.1.0",
+    "qrcode-terminal": "^0.12.0",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "keywords": [
+    "terminal",
+    "macos",
+    "tailscale",
+    "pwa",
+    "tmux",
+    "daemon"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rahul-does-code/latch.git",
+    "directory": "daemon"
+  },
+  "homepage": "https://github.com/rahul-does-code/latch",
+  "bugs": {
+    "url": "https://github.com/rahul-does-code/latch/issues"
+  }
+}

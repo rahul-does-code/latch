@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  --color-ink: #100e0c;
+  --color-panel: #1c1915;
+  --color-panel-2: #26221c;
+  --color-line: #3a342c;
+  --color-paper: #f3ecdf;
+  --color-mist: #b8aea0;
+  --color-amber: #e5bd72;
+
+  --spacing-safe: env(safe-area-inset-bottom, 0px);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button,
+  a,
+  input {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-amber) 35%, transparent);
+    color: var(--color-paper);
+  }
+}
+
+/* Added to the Home Screen: one fixed page, the width of the device. Only inner lists scroll. */
+@media (display-mode: standalone) {
+  html {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  /* No pinch zoom, except into a file shown from the Mac. */
+  html:not(:has([aria-modal="true"])) {
+    touch-action: pan-x pan-y;
+  }
+
+  body {
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--app-height, 100%);
+    min-height: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  #root,
+  .app-frame {
+    height: 100%;
+  }
+
+  /* iOS zooms the page when a focused field has text smaller than 16px. */
+  .xterm .xterm-helper-textarea {
+    font-size: 16px;
+  }
+}
+
+.dock {
+  padding-bottom: calc(var(--spacing-safe) + 0.75rem);
+}
+
+.term-log {
+  line-height: 1.5;
+  overscroll-behavior: contain;
+}
+
+.term-log[data-size="sm"] {
+  font-size: 0.8125rem;
+}
+
+.term-log[data-size="md"] {
+  font-size: 0.9375rem;
+}
+
+.term-log[data-size="lg"] {
+  font-size: 1.125rem;
+}
+
+.keys {
+  scrollbar-width: none;
+}
+
+.keys::-webkit-scrollbar {
+  display: none;
+}
+
+.live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-amber);
+}
+
+.rise {
+  animation: latch-rise 420ms ease-out both;
+}
+
+.rise-2 {
+  animation-delay: 90ms;
+}
+
+.rise-3 {
+  animation-delay: 180ms;
+}
+
+.shake {
+  animation: latch-shake 400ms ease-out;
+}
+
+.pop-in {
+  animation: latch-rise 380ms ease-out both;
+}
+
+.mark-cheer {
+  animation: latch-cheer 600ms ease-out both;
+}
+
+@keyframes latch-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes latch-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes latch-cheer {
+  0% {
+    transform: translateY(6px) scale(0.96);
+  }
+  55% {
+    transform: translateY(-4px) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot,
+  .rise,
+  .rise-2,
+  .rise-3,
+  .shake,
+  .pop-in,
+  .mark-cheer {
+    animation: none;
+  }
+}
+
+input:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}

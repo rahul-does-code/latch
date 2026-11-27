@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script>(function () {
+  var match = /^#s=([A-Za-z0-9_-]{43})$/.exec(window.location.hash);
+  if (match) {
+    if (!new URLSearchParams(window.location.search).has('s')) window.__latchPair = match[1];
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+})();</script>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0d0b" />
+    <meta name="description" content="A phone browser terminal for your Mac over Tailscale, with shell and tmux sessions." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Latch — phone terminal for your Mac" />
+    <meta property="og:description" content="Open shell and tmux sessions on your Mac from a phone browser over Tailscale." />
+    <meta property="og:url" content="https://github.com/rahul-does-code/latch" />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Latch — phone terminal for your Mac" />
+    <meta name="twitter:description" content="Open shell and tmux sessions on your Mac from a phone browser over Tailscale." />
+    <meta name="twitter:image" content="/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Latch — phone terminal for your Mac</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
