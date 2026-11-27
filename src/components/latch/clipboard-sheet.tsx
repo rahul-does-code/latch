@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Sheet, Tap } from "@/components/latch/chrome";
 
-/** Terminal text to select or copy. A touch screen cannot select inside the terminal itself. */
+/** The terminal's text as a page, to select or copy larger parts of it. */
 export function CopySheet({ text, onClose }: { text: string; onClose: () => void }) {
   const [status, setStatus] = useState("");
   const box = useRef<HTMLPreElement>(null);

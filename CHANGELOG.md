@@ -7,6 +7,7 @@
 - `latch open <file>`: open an image, PDF or text file from your Mac on your phone, through a one-time link. `latch shell-hook` makes `open <file>` do the same inside Latch shells.
 - `latch settings`: how long a file link lasts (2 minutes by default, up to unlimited) and how much Latch notifies.
 - Copy and paste buttons on the phone terminal.
+- Press and hold to select text in the phone terminal, and swipe to scroll it.
 - Far fewer Mac notifications by default.
 - Optional closed-lid mode that restores normal sleep afterwards.
 - Scan the pairing QR inside the app, so an iPhone home screen app can be paired.

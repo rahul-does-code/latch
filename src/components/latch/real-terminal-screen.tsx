@@ -11,6 +11,7 @@ import { StopSheet, StoppedPanel } from "@/components/latch/stop-sheet";
 import { FileViewer } from "@/components/latch/file-viewer";
 import { CopySheet, PasteSheet } from "@/components/latch/clipboard-sheet";
 import { terminalText } from "@/lib/terminal-text";
+import { touchSelect } from "@/lib/touch-select";
 import { decodeOutput, DEVICE_KEY, encodeInputChunks, Transport, type FileOffer, type Status } from "@/lib/transport";
 
 const sizes: Record<FontSize, number> = { sm: 12, md: 14, lg: 17 };
@@ -35,6 +36,7 @@ export function RealTerminalScreen() {
   const [file, setFile] = useState<FileOffer | null>(null);
   const [copying, setCopying] = useState<string | null>(null);
   const [pasting, setPasting] = useState(false);
+  const [selection, setSelection] = useState("");
   const [menu, setMenu] = useState(false);
   const [tmux, setTmux] = useState<string[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -91,6 +93,9 @@ export function RealTerminalScreen() {
             theme: { background: "#100e0c", foreground: "#eee9df", cursor: "#e4ac60" } });
           const fit = new FitAddon();
           term.loadAddon(fit); term.open(node);
+          // Disposing the terminal removes its node, so these listeners go with it.
+          touchSelect(node, term);
+          term.onSelectionChange(() => { if (activeRef.current === session.id) setSelection(term.getSelection()); });
           term.onData(data => {
             let value = data;
             if (ctrlRef.current && data.length === 1) {
@@ -154,6 +159,9 @@ export function RealTerminalScreen() {
     } catch { /* Wait until visible. */ }
   }, [font, active, sessions]);
 
+  // A selection belongs to the tab it was made in.
+  useEffect(() => { setSelection((active && tabs.current.get(active)?.term.getSelection()) || ""); }, [active]);
+
   const download = useCallback((offer: FileOffer, signal: AbortSignal) =>
     transport.current?.download(offer, signal) ?? Promise.reject(new Error("Not connected to the Mac.")), []);
 
@@ -171,6 +179,11 @@ export function RealTerminalScreen() {
     if (!tab) return;
     tab.term.blur();
     setCopying(tab.term.hasSelection() ? tab.term.getSelection() : terminalText(tab.term.buffer.active));
+  }
+  function copySelection() {
+    const text = selection;
+    const clear = () => { if (active) tabs.current.get(active)?.term.clearSelection(); };
+    Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(clear, () => { clear(); setCopying(text); });
   }
   /** `term.paste` marks the text as pasted, so the shell does not run it line by line where it can avoid it. */
   function pasteText(text: string) {
@@ -233,6 +246,7 @@ export function RealTerminalScreen() {
     {state === "disconnected" ? <div className="flex items-center gap-3 border-b border-line px-4 py-2"><p className="text-sm text-mist">Reconnecting</p></div> : null}
     <div className="relative min-h-0 flex-1">
       <div className="h-full px-3 py-3" ref={host} />
+      {selection ? <Tap onClick={copySelection} className="absolute right-3 top-3 z-10 h-11 rounded-xl bg-amber px-5 font-medium text-ink shadow-lg">Copy</Tap> : null}
       {sessions.length === 0 && state === "connected" ? <div className="absolute inset-0 flex flex-col items-center justify-center gap-3"><p>No sessions yet.</p><Tap onClick={() => transport.current?.send({ t: "create" })} className="min-h-11 rounded-lg border border-line px-4 py-3">New shell</Tap></div> : null}
       {state === "kept" || state === "dropped" ? <StoppedPanel kept={state === "kept"} lid={mac.lid} onReconnect={() => transport.current?.reconnect()} /> : null}
     </div>
