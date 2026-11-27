@@ -17,6 +17,7 @@
 - Fixed: the Home Screen app could scroll and blur its header under the status bar. It is now one fixed page.
 - Fixed: tmux import always failed; pairing was refused when tmux had no server; repeated terminal resizing showed "Too many requests"; `localhost` development origins returned an error.
 - Security: updated PDF.js to 6.5 for advisory GHSA-hq66-cqwq-w95j.
+- Much smaller install: about 7 MB. The installer removes unused terminal library files and its own build downloads.
 - Requires Node.js 22 or newer.
 
 ## 0.1.0

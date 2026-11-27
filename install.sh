@@ -32,6 +32,12 @@ trap 'rm -rf "$work"' EXIT
 echo "Installing..."
 npm install -g --prefix "$prefix" --no-audit --no-fund --loglevel=error "$work"/latch-terminal-*.tgz
 
+# Drop what only other systems and compiling need; the terminal library ships all of it.
+pty="$prefix/lib/node_modules/latch-terminal/node_modules/node-pty"
+rm -rf "$pty"/prebuilds/win32-* "$pty/third_party" "$pty/deps" "$pty/src"
+# The build downloads are far bigger than Latch itself. LATCH_KEEP_DEPS=1 keeps them for development.
+[ "${LATCH_KEEP_DEPS:-}" = 1 ] || rm -rf node_modules daemon/node_modules dist daemon/dist
+
 echo
 echo "Installed Latch $("$prefix/bin/latch" --version)."
 echo
