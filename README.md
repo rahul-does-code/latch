@@ -123,7 +123,8 @@ The QR code appears in the same window. Press any key to hide it; it also disapp
 ## Using the terminal
 
 - **Tabs.** Up to eight sessions. `+` opens a new shell or imports a tmux session. The `⋯` button next to a tab renames or closes it.
-- **Copy and paste.** `copy` opens the tab's text, where you can select part or copy everything. `paste` sends your phone's clipboard to the terminal; iPhone asks you to confirm with a **Paste** bubble.
+- **Scrolling.** Swipe the terminal to see earlier output.
+- **Copy and paste.** Press and hold text in the terminal to select it, drag to extend, then tap **Copy**. The `copy` key opens the tab's text, where you can select part or copy everything. `paste` sends your phone's clipboard to the terminal; iPhone asks you to confirm with a **Paste** bubble.
 - **Key row.** `ctrl` (applies to the next key), `esc`, `tab`, arrows, `|`, `~`, `/`.
 - **Type size.** Tap **Mac session** at the top left.
 - **Reconnecting.** If your phone loses signal or you switch apps, Latch reconnects by itself. Your shells keep running on the Mac, and recent output is replayed.

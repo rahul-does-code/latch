@@ -11,7 +11,7 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "test": "node --experimental-strip-types --test src/lib/pair-transport.test.ts src/lib/stop.test.ts src/lib/file.test.ts src/lib/terminal-text.test.ts src/lib/scan.test.ts src/lib/viewport.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/pair-transport.test.ts src/lib/stop.test.ts src/lib/file.test.ts src/lib/terminal-text.test.ts src/lib/scan.test.ts src/lib/viewport.test.ts src/lib/touch-select.test.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.0",
