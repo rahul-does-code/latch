@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-11-29)
 
 - `latch connect`: one command that turns on Tailscale if needed, publishes Latch to your tailnet, and shows the pairing code.
 - Stop from the Mac or the phone: keep the Mac awake, or drop the connection and undo what Latch changed.

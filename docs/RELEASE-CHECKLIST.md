@@ -16,18 +16,18 @@ What must be done by a person before Latch is public. Nothing here has been done
 ## Review
 
 - [ ] Independent human security review, or keep the unaudited warning prominent.
-- [ ] Secrets scan of the full history, for example `gitleaks git .`.
-- [ ] Commit history shows personal email addresses. Decide whether that is acceptable before publishing.
+- [x] Secrets scan of the full history, for example `gitleaks git .`.
+- [x] Commit history shows personal email addresses. Decide whether that is acceptable before publishing.
 
 ## Turn on automation
 
-- [ ] Confirm the CI workflow passes on `main`.
+- [x] Confirm the CI workflow passes on `main`.
 
 ## Publish
 
-- [ ] Make the repository public.
-- [ ] Settings → Security: enable private vulnerability reporting.
-- [ ] Set the description and topics (terminal, macos, tailscale, tmux, pwa).
+- [x] Make the repository public.
+- [x] Settings → Security: enable private vulnerability reporting.
+- [x] Set the description and topics (terminal, macos, tailscale, tmux, pwa).
 - [ ] Date the 0.2.0 entry in `CHANGELOG.md`, tag `v0.2.0`, create the release.
 - [ ] Optional npm release: confirm `latch-terminal` is still free, remove `"private": true` from `daemon/package.json`, build both parts, review `npm pack --dry-run`, publish from `daemon/`, then update the README install steps.
 - [ ] Install from the public instructions on a Mac that has never seen the project.
